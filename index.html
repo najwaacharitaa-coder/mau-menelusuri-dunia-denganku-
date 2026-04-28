@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayo Menelusuri Dunia</title>
+    <style>
+        /* CSS - Desain Tema Alam */
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            /* Latar belakang gambar alam dari Unsplash */
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                        url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            padding: 60px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            max-width: 80%;
+        }
+
+        h1 {
+            color: white;
+            font-size: 2.8rem;
+            margin-bottom: 40px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            height: 100px; /* Memberi ruang untuk pergerakan tombol */
+        }
+
+        button {
+            padding: 15px 45px;
+            font-size: 1.3rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s ease, background-color 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        #yesBtn {
+            background-color: #27ae60;
+            color: white;
+        }
+
+        #yesBtn:hover {
+            background-color: #2ecc71;
+            transform: scale(1.1);
+        }
+
+        #noBtn {
+            background-color: #e74c3c;
+            color: white;
+            position: relative;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 id="question">Ayo menelusuri dunia?</h1>
+        <div class="buttons">
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript - Logika Interaktif
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const question = document.getElementById('question');
+
+        // Fungsi untuk menggerakkan tombol No saat didekati kursor atau disentuh
+        function moveButton() {
+            // Mendapatkan dimensi jendela
+            const windowWidth = window.innerWidth;
+            const windowHeight = window.innerHeight;
+
+            // Menghitung posisi acak agar tombol tetap berada di dalam layar
+            const newX = Math.random() * (windowWidth - noBtn.offsetWidth);
+            const newY = Math.random() * (windowHeight - noBtn.offsetHeight);
+            
+            // Menghitung rotasi acak (berputar-putar)
+            const randomRotation = Math.floor(Math.random() * 720); // berputar hingga 720 derajat
+
+            // Menerapkan posisi dan rotasi baru
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${newX}px`;
+            noBtn.style.top = `${newY}px`;
+            noBtn.style.transform = `rotate(${randomRotation}deg)`;
+        }
+
+        // Trigger saat mouse mendekat (desktop)
+        noBtn.addEventListener('mouseover', moveButton);
+        
+        // Trigger saat diklik (antisipasi jika user sangat cepat)
+        noBtn.addEventListener('click', moveButton);
+
+        // Aksi ketika tombol "Yes" ditekan
+        yesBtn.addEventListener('click', () => {
+            question.innerHTML = "Keputusan yang tepat! Petualangan dimulai... 🌿🌏";
+            
+            // Menghilangkan tombol
+            noBtn.style.display = 'none';
+            yesBtn.style.display = 'none';
+
+            // Mengubah latar belakang menjadi lebih terang
+            document.body.style.backgroundImage = "url('https://images.unsplash.com/photo-1501854140801-50d01674aa3e?auto=format&fit=crop&w=1350&q=80')";
+        });
+    </script>
+
+</body>
+</html>
